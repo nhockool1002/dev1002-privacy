@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KapiNotes — Delete your account / Xoá tài khoản</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; line-height: 1.6;
+    color: #1f2937; background: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e7eb; background: #0f172a; }
+    a { color: #5eead4; }
+    input, textarea { background: #1e293b; color: #e5e7eb; border-color: #475569; }
+  }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .sub { color: #6b7280; font-size: 0.95rem; margin-bottom: 1.5rem; }
+  label { display: block; font-weight: 600; margin: 1rem 0 0.25rem; }
+  input, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; border: 1px solid #cbd5e1; border-radius: 8px; }
+  button { margin-top: 1.25rem; padding: 12px 20px; font: inherit; font-weight: 600; color: #fff; background: #0d9488; border: 0; border-radius: 8px; cursor: pointer; }
+  .note { font-size: 0.9rem; color: #6b7280; }
+  ul { padding-left: 1.2rem; }
+</style>
+</head>
+<body>
+
+<h1>Delete your KapiNotes account</h1>
+<p class="sub">Xoá tài khoản KapiNotes · App: KapiNotes (Kapi Notes) · Developer: Dev1002</p>
+
+<p>Use this page to ask us to delete your KapiNotes account and the data linked to it. You do not need to have the app installed.<br>
+<span class="note">Dùng trang này để yêu cầu xoá tài khoản KapiNotes và dữ liệu gắn với tài khoản. Bạn không cần cài app.</span></p>
+
+<h2>Request deletion / Gửi yêu cầu xoá</h2>
+<form id="form">
+  <label for="username">Your KapiNotes username / Tên đăng nhập KapiNotes</label>
+  <input id="username" name="username" required autocomplete="username" maxlength="32">
+
+  <label for="note">Anything else we should know (optional) / Ghi chú thêm (không bắt buộc)</label>
+  <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+
+  <button type="submit">Send deletion request / Gửi yêu cầu xoá</button>
+</form>
+<p class="note">The button opens your email app with the request already written, addressed to
+<a href="mailto:nhut.nguyenminh.it@gmail.com">nhut.nguyenminh.it@gmail.com</a>. Send that email to complete the request.
+If nothing opens, email that address yourself with the subject "KapiNotes account deletion" and your username.<br>
+Nút trên mở ứng dụng email với nội dung yêu cầu đã soạn sẵn. Hãy bấm gửi email đó để hoàn tất. Nếu không mở được, hãy tự gửi email tới địa chỉ trên với tiêu đề "KapiNotes account deletion" kèm tên đăng nhập của bạn.</p>
+
+<h2>What is deleted / Những gì bị xoá</h2>
+<ul>
+  <li>Your account (username and password) / Tài khoản (tên đăng nhập và mật khẩu)</li>
+  <li>The backup of your notes stored on our server for sync / Bản sao lưu ghi chú trên máy chủ dùng để đồng bộ</li>
+  <li>PDFs behind any view-only links you shared / Các bản PDF của link xem-only bạn đã chia sẻ</li>
+</ul>
+<p>We delete these within 30 days of receiving your request and keep nothing afterwards. We may ask you to confirm that the account is yours before deleting it.<br>
+<span class="note">Chúng tôi xoá trong vòng 30 ngày kể từ khi nhận yêu cầu và không giữ lại gì sau đó. Chúng tôi có thể hỏi lại để xác nhận tài khoản là của bạn trước khi xoá.</span></p>
+
+<h2>What is not affected / Những gì không bị ảnh hưởng</h2>
+<p>Notes stored on your own device stay there. To remove them, use Settings &gt; "Delete all" in the app, or uninstall the app.<br>
+<span class="note">Ghi chú lưu trên thiết bị của bạn vẫn còn. Để xoá, dùng Cài đặt &gt; "Xóa tất cả" trong app hoặc gỡ cài đặt app.</span></p>
+
+<p><a href="./">Privacy policy / Chính sách quyền riêng tư</a></p>
+
+<script>
+document.getElementById('form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var username = document.getElementById('username').value.trim();
+  var note = document.getElementById('note').value.trim();
+  var body = 'Please delete my KapiNotes account and all data linked to it.\n\nUsername: ' + username + (note ? '\n\nNote: ' + note : '');
+  window.location.href = 'mailto:nhut.nguyenminh.it@gmail.com?subject=' + encodeURIComponent('KapiNotes account deletion') + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>
