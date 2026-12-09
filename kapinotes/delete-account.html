@@ -65,6 +65,8 @@ Nút trên mở ứng dụng email với nội dung yêu cầu đã soạn sẵn
 <p><a href="./">Privacy policy / Chính sách quyền riêng tư</a></p>
 
 <script>
+var prefill = new URLSearchParams(window.location.search).get('username');
+if (prefill) document.getElementById('username').value = prefill.slice(0, 32);
 document.getElementById('form').addEventListener('submit', function (e) {
   e.preventDefault();
   var username = document.getElementById('username').value.trim();
